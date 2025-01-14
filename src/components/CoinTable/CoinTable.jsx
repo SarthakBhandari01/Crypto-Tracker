@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useQuery } from "react-query";
 import { fetchCoinData } from "../../Services/fetchCoinData";
 import { FaArrowDown, FaArrowUp } from "react-icons/fa";
+import { CurrencyContext } from "../../context/currencyContext";
 
-function CoinTable({currency}) {
+function CoinTable() {
+  const { currency } = useContext(CurrencyContext);
   const [page, setPage] = useState(1);
   const { data, isLoading, isError, error } = useQuery(
-    ["coins", page,currency],
+    ["coins", page, currency],
     () => fetchCoinData(currency, page),
     {
       cacheTime: 1000 * 60 * 5,
