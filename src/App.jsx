@@ -1,13 +1,17 @@
+import { useState } from "react";
 import Banner from "./components/Banner/Banner";
 import CoinTable from "./components/CoinTable/coinTable";
 import Navbar from "./components/Navbar/Navbar";
 
 function App() {
-  return <>
-  <Navbar />
-  <Banner />
-  <CoinTable />
-  </>
+  const [currency, setCurrency] = useState("usd");
+  return (
+    <>
+      <Navbar setCurrency={setCurrency} />
+      <Banner />
+      <CoinTable currency={currency} />
+    </>
+  );
 }
 
 export default App;

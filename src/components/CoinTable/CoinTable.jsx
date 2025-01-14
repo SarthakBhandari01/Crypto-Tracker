@@ -3,11 +3,11 @@ import { useQuery } from "react-query";
 import { fetchCoinData } from "../../Services/fetchCoinData";
 import { FaArrowDown, FaArrowUp } from "react-icons/fa";
 
-function CoinTable() {
+function CoinTable({currency}) {
   const [page, setPage] = useState(1);
   const { data, isLoading, isError, error } = useQuery(
-    ["coins", page],
-    () => fetchCoinData("usd", page),
+    ["coins", page,currency],
+    () => fetchCoinData(currency, page),
     {
       cacheTime: 1000 * 60 * 5,
       staleTime: 1000 * 60 * 2,
