@@ -1,6 +1,6 @@
 import axios from "../helpers/axiosInstance";
 
-export async function fetchCoinData(id) {
+export async function fetchCoinDetails(id) {
   try {
     const response = await axios.get(`/coins/${id}`);
     return response.data;
