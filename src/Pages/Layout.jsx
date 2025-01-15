@@ -6,7 +6,7 @@ function MainLayout() {
     <>
       <Navbar />
       <Outlet />
-    </>
+    </> 
   );
 }
 

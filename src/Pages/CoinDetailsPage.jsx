@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { fetchCoinDetails } from "../Services/fetchCoinDetails";
 import parse from "html-react-parser";
 import currencyStore from "../state/store";
+import PageLoader from "../PageLoader/PageLoader";
 
 function CoinDetailsPage() {
   const { coinId } = useParams();
@@ -18,7 +19,7 @@ function CoinDetailsPage() {
   });
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <PageLoader />;
   }
 
   if (isError) {
