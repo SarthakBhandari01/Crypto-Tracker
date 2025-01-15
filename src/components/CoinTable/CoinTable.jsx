@@ -1,12 +1,17 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useQuery } from "react-query";
 import { fetchCoinData } from "../../Services/fetchCoinData";
 import { FaArrowDown, FaArrowUp } from "react-icons/fa";
-import { CurrencyContext } from "../../context/currencyContext";
+import currencyStore from "../../state/store";
+import { useNavigate } from "react-router-dom";
 
 function CoinTable() {
-  const { currency } = useContext(CurrencyContext);
+  const navigate = useNavigate();
+
+  const { currency } = currencyStore();
+
   const [page, setPage] = useState(1);
+
   const { data, isLoading, isError, error } = useQuery(
     ["coins", page, currency],
     () => fetchCoinData(currency, page),
@@ -15,6 +20,10 @@ function CoinTable() {
       staleTime: 1000 * 60 * 2,
     }
   );
+
+  function handleCoinRedirect(id) {
+    navigate(`/details/${id}`);
+  }
 
   if (isLoading) {
     return <div className="text-center text-xl">Loading...</div>;
@@ -40,8 +49,9 @@ function CoinTable() {
       <div className="w-[80vw] flex flex-col">
         {data?.map((coin) => (
           <div
+            onClick={() => handleCoinRedirect(coin.id)}
             key={coin.id}
-            className="flex font-semibold justify-between bg-transparent text-white items-center py-4 px-2 border-b border-gray-700"
+            className="flex font-semibold justify-between bg-transparent text-white items-center py-4 px-2 border-b border-gray-700 cursor-pointer"
           >
             <div className="flex items-center gap-4 w-[30%]">
               <img

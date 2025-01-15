@@ -1,8 +1,8 @@
-import { useContext } from "react";
 import { MdCurrencyExchange } from "react-icons/md";
-import { CurrencyContext } from "../../context/currencyContext";
+import currencyStore from "../../state/store";
+
 function Navbar() {
-  const { setCurrency } = useContext(CurrencyContext);
+  const { setCurrency } = currencyStore();
   return (
     <div className="navbar bg-base-100">
       <div className="navbar-start">
