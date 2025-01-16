@@ -59,6 +59,7 @@ function CoinTable() {
                 src={coin.image}
                 alt={coin.name}
                 className="w-14 h-14 rounded-full"
+                loading="lazy"
               />
               <div>
                 <div className="text-lg font-semibold">{coin.name}</div>
