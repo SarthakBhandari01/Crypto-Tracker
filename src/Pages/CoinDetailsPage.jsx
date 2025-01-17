@@ -1,24 +1,13 @@
-import { useQuery } from "react-query";
 import { useParams } from "react-router-dom";
-import { fetchCoinDetails } from "../Services/fetchCoinDetails";
 import parse from "html-react-parser";
-import currencyStore from "../state/store";
 import PageLoader from "../components/PageLoader/PageLoader";
 import CoinInfoContainer from "../components/CoinInfo/CoinInfoContainer";
+import useFetchCoin from "../hooks/useFetchCoin";
 
 function CoinDetailsPage() {
   const { coinId } = useParams();
-  const { curreny } = currencyStore();
 
-  const {
-    data: coin,
-    isLoading,
-    isError,
-  } = useQuery(["coin", coinId], () => fetchCoinDetails(coinId), {
-    staleTime: 1000 * 60 * 2,
-    cacheTime: 1000 * 60 * 5,
-  });
-
+  const { isLoading, isError, coin, currency } = useFetchCoin(coinId);
   if (isLoading) {
     return <PageLoader />;
   }
@@ -42,7 +31,7 @@ function CoinDetailsPage() {
           <div className="flex items-center mb-4 md:mb-0">
             <h2 className="text-xl font-bold text-yellow-400">Current Price</h2>
             <span className="ml-3 text-xl">
-              {coin?.market_data?.current_price[curreny]}
+              {coin?.market_data?.current_price[currency]}
             </span>
           </div>
         </div>

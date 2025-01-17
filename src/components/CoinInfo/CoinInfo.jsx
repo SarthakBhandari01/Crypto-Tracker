@@ -2,16 +2,10 @@ import { CategoryScale } from "chart.js";
 import Chart from "chart.js/auto";
 import { Line } from "react-chartjs-2";
 import Alert from "../Alert/Alert";
+import { chartDays } from "../../helpers/constants";
 
+Chart.register(CategoryScale);
 function CoinInfo({ historicData, days, currency, setDays, setCoinInterval }) {
-  const chartDays = [
-    { label: "24 Hours", value: 1 },
-    { label: "7 Days", value: 7 },
-    { label: "30 Days", value: 30 },
-    { label: "90 Days", value: 90 },
-    { label: "365 Days", value: 365 },
-  ];
-  Chart.register(CategoryScale);
   function handleDayChange(e) {
     const daySelected = Number(e.target.value);
     setCoinInterval(daySelected === 1 ? "" : "daily");

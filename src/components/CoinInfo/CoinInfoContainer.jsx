@@ -1,28 +1,19 @@
-import { useState } from "react";
-import { useQuery } from "react-query";
-import currencyStore from "../../state/store";
-import { fetchCoinHistoricData } from "../../Services/fetchCoinHistoricData";
 import PageLoader from "../PageLoader/PageLoader";
 import Alert from "../Alert/Alert";
 import CoinInfo from "./CoinInfo";
+import useFetchCoinHistory from "../../hooks/usefetchCoinHistory";
 
 function CoinInfoContainer({ coinId }) {
-  const { currency } = currencyStore();
-  const [interval, setCoinInterval] = useState("daily");
-  const [days, setDays] = useState(7);
   const {
-    data: historicData,
+    historicData,
     isLoading,
     isError,
-  } = useQuery(
-    ["coinHistoricData", coinId, currency, days, interval],
-    () => fetchCoinHistoricData(coinId, interval, days, currency),
-    {
-      cacheTime: 1000 * 60 * 2,
-      staleTime: 1000 * 60 * 2,
-    }
-  );
-
+    setDays,
+    setCoinInterval,
+    days,
+    currency,
+  } = useFetchCoinHistory(coinId);
+  
   if (isLoading) {
     return <PageLoader />;
   }
