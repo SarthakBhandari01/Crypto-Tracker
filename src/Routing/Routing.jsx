@@ -1,7 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import MainLayout from "../Pages/Layout";
 import { lazy, Suspense } from "react";
-import PageLoader from "../PageLoader/PageLoader";
+import PageLoader from "../components/PageLoader/PageLoader";
 import CustomErrorBoundary from "../components/CustomErrorBoundary/CustomErrorBoundary";
 
 const Home = lazy(() => import("../Pages/Home"));

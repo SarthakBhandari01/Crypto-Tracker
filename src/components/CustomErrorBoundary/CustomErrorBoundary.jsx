@@ -2,7 +2,7 @@ import { ErrorBoundary } from "react-error-boundary";
 
 function CustomErrorBoundaryUI({ error, resetErrorBoundary }) {
   return (
-    <div className="h-[100h] flex justify-center items-center px-6">
+    <div className="h-[100vh] flex justify-center items-center px-6">
       <div role="alert" className="alert alert-error">
         <p>Something went wrong:</p>
         <div>{error?.message}</div>

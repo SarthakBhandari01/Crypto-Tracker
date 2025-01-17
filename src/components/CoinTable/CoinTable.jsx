@@ -4,7 +4,7 @@ import { fetchCoinData } from "../../Services/fetchCoinData";
 import { FaArrowDown, FaArrowUp } from "react-icons/fa";
 import currencyStore from "../../state/store";
 import { useNavigate } from "react-router-dom";
-import PageLoader from "../../PageLoader/PageLoader";
+import PageLoader from "../PageLoader/PageLoader";
 
 function CoinTable() {
   const navigate = useNavigate();

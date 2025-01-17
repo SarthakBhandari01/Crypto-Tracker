@@ -3,7 +3,8 @@ import { useParams } from "react-router-dom";
 import { fetchCoinDetails } from "../Services/fetchCoinDetails";
 import parse from "html-react-parser";
 import currencyStore from "../state/store";
-import PageLoader from "../PageLoader/PageLoader";
+import PageLoader from "../components/PageLoader/PageLoader";
+import CoinInfoContainer from "../components/CoinInfo/CoinInfoContainer";
 
 function CoinDetailsPage() {
   const { coinId } = useParams();
@@ -46,7 +47,9 @@ function CoinDetailsPage() {
           </div>
         </div>
       </div>
-      <div className="md:w-2/3 w-full p-6">Coin Information</div>
+      <div className="md:w-2/3 w-full p-6">
+        <CoinInfoContainer coinId={coinId} />
+      </div>
     </div>
   );
 }
