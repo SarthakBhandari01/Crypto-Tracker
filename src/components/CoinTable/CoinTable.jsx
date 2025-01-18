@@ -5,6 +5,7 @@ import { FaArrowDown, FaArrowUp } from "react-icons/fa";
 import currencyStore from "../../state/store";
 import { useNavigate } from "react-router-dom";
 import PageLoader from "../PageLoader/PageLoader";
+import Alert from "../Alert/Alert";
 
 function CoinTable() {
   const navigate = useNavigate();
@@ -13,7 +14,7 @@ function CoinTable() {
 
   const [page, setPage] = useState(1);
 
-  const { data, isLoading, isError, error } = useQuery(
+  const { data, isLoading, isError } = useQuery(
     ["coins", page, currency],
     () => fetchCoinData(currency, page),
     {
@@ -31,11 +32,7 @@ function CoinTable() {
   }
 
   if (isError) {
-    return (
-      <div className="text-center text-xl text-red-500">
-        Error: {error.message}
-      </div>
-    );
+    return <Alert message="Error fetching data" type="error" />;
   }
 
   return (
