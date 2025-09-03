@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useQuery } from "react-query";
-import { fetchCoinData } from "../../Services/fetchCoinData";
+import { fetchCoinData } from "../../Services/fetchCoinData.js";
 import { FaArrowDown, FaArrowUp } from "react-icons/fa";
-import currencyStore from "../../state/store";
+import currencyStore from "../../state/store.js";
 import { useNavigate } from "react-router-dom";
-import PageLoader from "../PageLoader/PageLoader";
-import Alert from "../Alert/Alert";
+import PageLoader from "../PageLoader/PageLoader.jsx";
+import Alert from "../Alert/Alert.jsx";
 
 function CoinTable() {
   const navigate = useNavigate();

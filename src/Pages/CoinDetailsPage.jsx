@@ -1,8 +1,8 @@
 import { useParams } from "react-router-dom";
 import parse from "html-react-parser";
-import PageLoader from "../components/PageLoader/PageLoader";
-import CoinInfoContainer from "../components/CoinInfo/CoinInfoContainer";
-import useFetchCoin from "../hooks/useFetchCoin";
+import PageLoader from "../components/PageLoader/PageLoader.jsx";
+import CoinInfoContainer from "../components/CoinInfo/CoinInfoContainer.jsx";
+import useFetchCoin from "../hooks/useFetchCoin.js";
 
 function CoinDetailsPage() {
   const { coinId } = useParams();

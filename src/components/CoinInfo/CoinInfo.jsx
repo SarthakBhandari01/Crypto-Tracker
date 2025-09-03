@@ -1,8 +1,8 @@
 import { CategoryScale } from "chart.js";
 import Chart from "chart.js/auto";
 import { Line } from "react-chartjs-2";
-import Alert from "../Alert/Alert";
-import { chartDays } from "../../helpers/constants";
+import Alert from "../Alert/Alert.jsx";
+import { chartDays } from "../../helpers/constants.js";
 
 Chart.register(CategoryScale);
 function CoinInfo({ historicData, days, currency, setDays, setCoinInterval }) {

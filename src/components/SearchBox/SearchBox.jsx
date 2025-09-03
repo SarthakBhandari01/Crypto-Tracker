@@ -1,6 +1,6 @@
-import useFetchSearchData from "../../hooks/useFetchSearchData";
+import useFetchSearchData from "../../hooks/useFetchSearchData.js";
 
-import SearchItem from "./SearchItem";
+import SearchItem from "./SearchItem.jsx";
 
 function SearchBox() {
   const { data, isError, isLoading, setSearchValue, error } =

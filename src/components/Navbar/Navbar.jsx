@@ -1,8 +1,8 @@
 import { MdCurrencyExchange } from "react-icons/md";
-import currencyStore from "../../state/store";
+import currencyStore from "../../state/store.js";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import SearchBox from "../SearchBox/SearchBox";
+import SearchBox from "../SearchBox/SearchBox.jsx";
 import xmark from "../../assets/xmark.svg";
 function Navbar() {
   const navigate = useNavigate();

@@ -1,7 +1,7 @@
-import PageLoader from "../PageLoader/PageLoader";
-import Alert from "../Alert/Alert";
-import CoinInfo from "./CoinInfo";
-import useFetchCoinHistory from "../../hooks/usefetchCoinHistory";
+import PageLoader from "../PageLoader/PageLoader.jsx";
+import Alert from "../Alert/Alert.jsx";
+import CoinInfo from "./CoinInfo.jsx";
+import useFetchCoinHistory from "../../hooks/usefetchCoinHistory.js";
 
 function CoinInfoContainer({ coinId }) {
   const {

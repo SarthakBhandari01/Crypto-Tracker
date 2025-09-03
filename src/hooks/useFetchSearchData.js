@@ -1,5 +1,5 @@
 import { useQuery } from "react-query";
-import { fetchSearchData } from "../Services/fetchSearchData";
+import { fetchSearchData } from "../Services/fetchSearchData.js";
 import { useState } from "react";
 
 function useFetchSearchData() {

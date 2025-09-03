@@ -1,8 +1,8 @@
 import { Route, Routes } from "react-router-dom";
-import MainLayout from "../Pages/Layout";
+import MainLayout from "../Pages/Layout.jsx";
 import { lazy, Suspense } from "react";
-import PageLoader from "../components/PageLoader/PageLoader";
-import CustomErrorBoundary from "../components/CustomErrorBoundary/CustomErrorBoundary";
+import PageLoader from "../components/PageLoader/PageLoader.jsx";
+import CustomErrorBoundary from "../components/CustomErrorBoundary/CustomErrorBoundary.jsx";
 
 const Home = lazy(() => import("../Pages/Home"));
 const CoinDetailsPage = lazy(() => import("../Pages/CoinDetailsPage"));

@@ -1,6 +1,6 @@
 import { useQuery } from "react-query";
-import { fetchCoinDetails } from "../Services/fetchCoinDetails";
-import currencyStore from "../state/store";
+import { fetchCoinDetails } from "../Services/fetchCoinDetails.js";
+import currencyStore from "../state/store.js";
 
 function useFetchCoin(coinId) {
   const { currency } = currencyStore();
