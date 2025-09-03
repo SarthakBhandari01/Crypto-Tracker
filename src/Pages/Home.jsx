@@ -1,5 +1,5 @@
-import Banner from "../components/Banner/Banner";
-import CoinTable from "../components/CoinTable/coinTable";
+import Banner from "../components/Banner/Banner.jsx";
+import CoinTable from "../components/CoinTable/CoinTable.jsx";
 
 function Home() {
   return (
